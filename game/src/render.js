@@ -177,13 +177,13 @@ function drawGateScene(ctx) {
 
   // Tower link sign
   ctx.fillStyle = '#0f172a';
-  ctx.fillRect(560, 90, 160, 35);
+  ctx.fillRect(560, 105, 160, 35);
   ctx.strokeStyle = '#f59e0b';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(560, 90, 160, 35);
+  ctx.strokeRect(560, 105, 160, 35);
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 14px system-ui';
-  ctx.fillText('🗼 Menara Lentera', 640, 113);
+  ctx.fillText('🗼 Menara Lentera', 640, 128);
 }
 
 function drawWarungScene(ctx) {
@@ -210,7 +210,7 @@ function drawWarungScene(ctx) {
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 26px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('☕ Warung Teh Bu Melati', CONFIG.WIDTH / 2, 105);
+  ctx.fillText('☕ Warung Teh Bu Melati', CONFIG.WIDTH / 2, 130);
 
   ctx.fillStyle = '#7c2d12';
   ctx.fillRect(660, 280, 120, 150);
@@ -266,7 +266,7 @@ function drawPondokScene(ctx) {
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 26px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('🔑 Pondok Tukang Kunci', CONFIG.WIDTH / 2, 105);
+  ctx.fillText('🔑 Pondok Tukang Kunci', CONFIG.WIDTH / 2, 130);
 
   ctx.fillStyle = '#0369a1';
   ctx.fillRect(660, 270, 120, 140);
@@ -332,7 +332,7 @@ function drawTowerScene(ctx) {
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 26px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('🗼 Menara Lentera Tertinggi', CONFIG.WIDTH / 2, 105);
+  ctx.fillText('🗼 Menara Lentera Tertinggi', CONFIG.WIDTH / 2, 130);
 
   ctx.fillStyle = '#27272a';
   ctx.fillRect(60, 540, 180, 50);
