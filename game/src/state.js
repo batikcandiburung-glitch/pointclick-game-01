@@ -25,7 +25,7 @@ class GameState {
       this.dialogue = "Rani: Waktu senja sangat indah, tapi lentera harus segera dinyalakan.";
       this.objective = "Tujuan: Nyalakan 3 lentera utama di gerbang.";
     } else if (shotName === 'play') {
-      this.scene = CONFIG.SCENES.GATE;
+      this.scene = CONFIG.SCENES.PONDOK;
       this.inventory = ['minyak'];
       this.litLanterns = 2;
       this.dialogue = "Rani: Dua lentera menyala. Satu lagi di menara atas!";
