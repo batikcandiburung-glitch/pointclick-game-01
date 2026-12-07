@@ -136,7 +136,20 @@ function drawGateScene(ctx) {
   }
   ctx.fillStyle = 'rgba(15, 11, 30, 0.5)';
   ctx.fillRect(520, 400, 80, 120);
+
+  ctx.fillStyle = '#451a03';
+  ctx.fillRect(675, 415, 100, 110);
+  ctx.fillStyle = '#d97706';
   ctx.fillRect(680, 420, 90, 100);
+  ctx.fillStyle = '#92400e';
+  ctx.fillRect(685, 450, 80, 8);
+  ctx.fillRect(685, 485, 80, 8);
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.arc(700, 442, 6, 0, Math.PI * 2);
+  ctx.arc(730, 440, 5, 0, Math.PI * 2);
+  ctx.arc(715, 477, 7, 0, Math.PI * 2);
+  ctx.fill();
 
   ctx.strokeStyle = '#5c3a21';
   ctx.lineWidth = 14;
@@ -173,14 +186,20 @@ function drawGateScene(ctx) {
   ctx.lineWidth = 3;
   ctx.stroke();
 
+  ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
+  ctx.fillRect(530, 435, 220, 30);
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(530, 435, 220, 30);
+
   ctx.fillStyle = '#38bdf8';
   ctx.beginPath();
-  ctx.arc(640, 380, 5, 0, Math.PI * 2);
+  ctx.arc(640, 450, 5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 12px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 640, 400);
+  ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 640, 455);
 
   ctx.fillStyle = '#2d1810';
   ctx.fillRect(72, 340, 176, 180);
@@ -240,17 +259,51 @@ function drawWarungScene(ctx) {
     ctx.fillRect(100 + i * 68, 150, 68, 40);
   }
 
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.3)';
+  ctx.beginPath();
+  ctx.arc(CONFIG.WIDTH / 2, 210, 50, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.arc(CONFIG.WIDTH / 2, 210, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
   ctx.fillStyle = '#451a03';
   ctx.fillRect(250, 420, 780, 100);
   ctx.strokeStyle = '#78350f';
   ctx.lineWidth = 4;
   ctx.strokeRect(250, 420, 780, 100);
 
-  ctx.fillStyle = '#d97706';
-  ctx.fillRect(350, 370, 50, 50);
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(340, 370, 60, 50);
   ctx.beginPath();
-  ctx.arc(375, 360, 15, 0, Math.PI * 2);
+  ctx.arc(370, 360, 18, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#d97706';
+  ctx.beginPath();
+  ctx.moveTo(330, 380);
+  ctx.lineTo(315, 370);
+  ctx.lineTo(330, 365);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(365, 335);
+  ctx.quadraticCurveTo(370, 325, 365, 315);
+  ctx.moveTo(375, 338);
+  ctx.quadraticCurveTo(380, 328, 375, 318);
+  ctx.stroke();
+
+  ctx.fillStyle = '#fef3c7';
+  ctx.fillRect(430, 395, 18, 25);
+  ctx.fillRect(460, 395, 18, 25);
+  ctx.fillStyle = '#92400e';
+  ctx.fillRect(432, 397, 14, 4);
+  ctx.fillRect(462, 397, 14, 4);
 
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 26px system-ui';
@@ -314,10 +367,17 @@ function drawPondokScene(ctx) {
     ctx.beginPath();
     ctx.arc(330 + i * 140, 245, 10, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(330 + i * 140, 245, 6, 0, Math.PI * 2);
+    ctx.stroke();
   }
 
   ctx.fillStyle = '#332211';
   ctx.fillRect(250, 400, 780, 120);
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(250, 400, 780, 20);
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 26px system-ui';
@@ -326,12 +386,31 @@ function drawPondokScene(ctx) {
 
   ctx.fillStyle = '#0369a1';
   ctx.fillRect(660, 270, 120, 140);
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(680, 300, 80, 110);
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(710, 310, 20, 50);
+
   ctx.fillStyle = '#bae6fd';
   ctx.beginPath();
   ctx.arc(720, 230, 35, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#0284c7';
-  ctx.fillRect(690, 200, 60, 15);
+  ctx.fillRect(685, 205, 70, 18);
+  ctx.beginPath();
+  ctx.arc(720, 210, 35, Math.PI, 0, false);
+  ctx.fill();
+
+  ctx.fillStyle = '#0369a1';
+  ctx.beginPath();
+  ctx.arc(710, 228, 3.5, 0, Math.PI * 2);
+  ctx.arc(730, 228, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#0369a1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(720, 238, 7, 0, Math.PI, false);
+  ctx.stroke();
 
   ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
   ctx.fillRect(620, 175, 200, 35);
