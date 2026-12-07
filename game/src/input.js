@@ -7,6 +7,18 @@ export function setupInput(canvas) {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
+    // Check choice pill clicks (y between 570 and 600)
+    if (state.choices && state.choices.length > 0 && !state.gameEnded && y >= 570 && y <= 600) {
+      if (x >= 50 && x <= 625) {
+        state.dialogue = state.choices[0].response;
+        state.choices = null;
+      } else if (x >= 645 && x <= 1220) {
+        state.dialogue = state.choices[1].response;
+        state.choices = null;
+      }
+      return;
+    }
+
     // Check inventory bar clicks (y between 620 and 700)
     if (y >= 620 && y <= 700) {
       const itemWidth = 80;
@@ -40,7 +52,9 @@ export function setupInput(canvas) {
     const y = e.clientY - rect.top;
 
     let hovered = false;
-    if (y >= 620 && y <= 700) {
+    if (state.choices && state.choices.length > 0 && !state.gameEnded && y >= 570 && y <= 600 && ((x >= 50 && x <= 625) || (x >= 645 && x <= 1220))) {
+      hovered = true;
+    } else if (y >= 620 && y <= 700) {
       hovered = true;
     } else {
       const currentHotSpots = hotSpots[state.scene] || [];

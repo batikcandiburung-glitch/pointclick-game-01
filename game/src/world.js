@@ -4,16 +4,28 @@ import { getDialogueForAction } from './dialogue.js';
 
 export const hotSpots = {
   [CONFIG.SCENES.GATE]: [
-    { id: 'to_warung', x: 80, y: 300, w: 160, h: 260, label: 'Ke Warung Teh Bu Melati', action: () => { state.scene = CONFIG.SCENES.WARUNG; updateDialogue(); } },
+    { id: 'to_warung', x: 80, y: 300, w: 160, h: 260, label: 'Ke Warung Teh Bu Melati', action: () => {
+      state.scene = CONFIG.SCENES.WARUNG;
+      state.choices = [
+        { text: "Terima kasih, Bu. Tehnya hangat sekali.", response: "Bu Melati: 'Syukurlah kalau kamu suka, Rani. Hati-hati di jalan.'" },
+        { text: "Tukang kunci menunggu teh ini.", response: "Bu Melati: 'Antarkan segera ke pondoknya di sebelah kanan ya.'" }
+      ];
+      updateDialogue();
+    } },
     { id: 'to_pondok', x: 1040, y: 300, w: 160, h: 260, label: state.pondokUnlocked ? 'Masuk Pondok Tukang Kunci' : 'Pondok (Terkunci)', action: () => {
       if (state.pondokUnlocked) {
         state.scene = CONFIG.SCENES.PONDOK;
+        state.choices = null;
         updateDialogue();
       } else {
         setDialogue("Pondok ini terkunci rapat. Butuh Kunci Kuningan.");
       }
     }},
-    { id: 'to_tower', x: 560, y: 150, w: 160, h: 180, label: 'Menara Lentera', action: () => { state.scene = CONFIG.SCENES.TOWER; updateDialogue(); } },
+    { id: 'to_tower', x: 560, y: 150, w: 160, h: 180, label: 'Menara Lentera', action: () => {
+      state.scene = CONFIG.SCENES.TOWER;
+      state.choices = null;
+      updateDialogue();
+    } },
     { id: 'lantern_gate', x: 590, y: 360, w: 100, h: 120, label: 'Lentera Gerbang', action: () => {
       if (state.litLanterns < 3 && state.hasMinyak) {
         state.litLanterns++;
@@ -28,7 +40,14 @@ export const hotSpots = {
     }}
   ],
   [CONFIG.SCENES.WARUNG]: [
-    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => { state.scene = CONFIG.SCENES.GATE; updateDialogue(); } },
+    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => {
+      state.scene = CONFIG.SCENES.GATE;
+      state.choices = [
+        { text: "Tanyakan Bu Melati tentang lentera.", response: "Rani: 'Mungkin Bu Melati di warung tahu di mana aku bisa mendapatkan minyak lentera.'" },
+        { text: "Periksa lentera gerbang dulu.", response: "Rani: 'Lentera utama ini padam. Aku harus menyalakannya nanti.'" }
+      ];
+      updateDialogue();
+    } },
     { id: 'bu_melati', x: 600, y: 250, w: 180, h: 300, label: 'Bu Melati (Warung Teh)', action: () => {
       if (!state.buMelatiHelped) {
         state.buMelatiHelped = true;
@@ -41,7 +60,14 @@ export const hotSpots = {
     }}
   ],
   [CONFIG.SCENES.PONDOK]: [
-    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => { state.scene = CONFIG.SCENES.GATE; updateDialogue(); } },
+    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => {
+      state.scene = CONFIG.SCENES.GATE;
+      state.choices = [
+        { text: "Tanyakan Bu Melati tentang lentera.", response: "Rani: 'Mungkin Bu Melati di warung tahu di mana aku bisa mendapatkan minyak lentera.'" },
+        { text: "Periksa lentera gerbang dulu.", response: "Rani: 'Lentera utama ini padam. Aku harus menyalakannya nanti.'" }
+      ];
+      updateDialogue();
+    } },
     { id: 'tukang_kunci', x: 580, y: 240, w: 160, h: 320, label: 'Tukang Kunci', action: () => {
       if (state.selectedItem === 'teh' && !state.tukangKunciHappy) {
         state.tukangKunciHappy = true;
@@ -60,7 +86,14 @@ export const hotSpots = {
     }}
   ],
   [CONFIG.SCENES.TOWER]: [
-    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => { state.scene = CONFIG.SCENES.GATE; updateDialogue(); } },
+    { id: 'back_gate', x: 50, y: 600, w: 200, h: 80, label: 'Kembali ke Gerbang', action: () => {
+      state.scene = CONFIG.SCENES.GATE;
+      state.choices = [
+        { text: "Tanyakan Bu Melati tentang lentera.", response: "Rani: 'Mungkin Bu Melati di warung tahu di mana aku bisa mendapatkan minyak lentera.'" },
+        { text: "Periksa lentera gerbang dulu.", response: "Rani: 'Lentera utama ini padam. Aku harus menyalakannya nanti.'" }
+      ];
+      updateDialogue();
+    } },
     { id: 'tower_lantern', x: 580, y: 200, w: 120, h: 180, label: 'Lentera Menara', action: () => {
       if (state.litLanterns < 3 && state.hasMinyak) {
         state.litLanterns = 3;

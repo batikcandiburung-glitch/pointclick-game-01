@@ -1112,16 +1112,36 @@ function drawUI(ctx) {
   ctx.font = '14px system-ui';
   ctx.fillText(state.objective, 75, 75);
 
-  ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
-  ctx.fillRect(50, 570, CONFIG.WIDTH - 100, 30);
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(50, 570, CONFIG.WIDTH - 100, 30);
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = 'italic 14px system-ui';
-  ctx.textAlign = 'left';
-  const actionText = state.scene === CONFIG.SCENES.GATE ? 'Aksi Kursor: [💡 NYALAKAN · Lentera Gerbang] / [💬 MASUK · Warung Teh] / [🔑 BUKA · Pondok Kunci]' : 'Aksi Kursor: [Interaksi dengan objek aktif]';
-  ctx.fillText(actionText, 75, 590);
+  if (state.choices && state.choices.length > 0 && !state.gameEnded) {
+    const pillW = 575;
+    const pillH = 30;
+    const pillY = 570;
+
+    state.choices.forEach((choice, index) => {
+      const pillX = 50 + index * 595;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+      ctx.fillRect(pillX, pillY, pillW, pillH);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pillX, pillY, pillW, pillH);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(choice.text, pillX + pillW / 2, pillY + 20);
+    });
+  } else {
+    ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
+    ctx.fillRect(50, 570, CONFIG.WIDTH - 100, 30);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(50, 570, CONFIG.WIDTH - 100, 30);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'italic 14px system-ui';
+    ctx.textAlign = 'left';
+    const actionText = state.scene === CONFIG.SCENES.GATE ? 'Aksi Kursor: [💡 NYALAKAN · Lentera Gerbang] / [💬 MASUK · Warung Teh] / [🔑 BUKA · Pondok Kunci]' : 'Aksi Kursor: [Interaksi dengan objek aktif]';
+    ctx.fillText(actionText, 75, 590);
+  }
 
   ctx.fillStyle = CONFIG.COLORS.uiBg;
   ctx.fillRect(350, 610, 580, 80);
