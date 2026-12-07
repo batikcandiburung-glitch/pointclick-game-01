@@ -161,12 +161,44 @@ function drawGateScene(ctx) {
   ctx.fillStyle = '#92400e';
   ctx.fillRect(685, 450, 80, 8);
   ctx.fillRect(685, 485, 80, 8);
-  ctx.fillStyle = '#f59e0b';
+
+  // Market items on shelf 1 (y = 450)
+  // Orange jar
+  ctx.fillStyle = '#ea580c';
+  ctx.fillRect(692, 430, 16, 20);
+  ctx.fillStyle = '#c2410c';
+  ctx.fillRect(690, 427, 20, 4);
+  // Red jar
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(720, 430, 16, 20);
+  ctx.fillStyle = '#b91c1c';
+  ctx.fillRect(718, 427, 20, 4);
+  // Green bottle
+  ctx.fillStyle = '#15803d';
+  ctx.fillRect(748, 426, 12, 24);
+  ctx.fillStyle = '#166534';
+  ctx.fillRect(751, 422, 6, 4);
+
+  // Market items on shelf 2 (y = 485)
+  // Orange fruit / persimmon
+  ctx.fillStyle = '#f97316';
   ctx.beginPath();
-  ctx.arc(700, 442, 6, 0, Math.PI * 2);
-  ctx.arc(730, 440, 5, 0, Math.PI * 2);
-  ctx.arc(715, 477, 7, 0, Math.PI * 2);
+  ctx.arc(705, 472, 9, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#c2410c';
+  ctx.fillRect(704, 461, 2, 3);
+  // Red apple
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.arc(732, 472, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#991b1b';
+  ctx.fillRect(731, 461, 2, 3);
+  // Yellow honey jar
+  ctx.fillStyle = '#eab308';
+  ctx.fillRect(752, 465, 16, 20);
+  ctx.fillStyle = '#ca8a04';
+  ctx.fillRect(750, 462, 20, 3);
 
   ctx.strokeStyle = '#5c3a21';
   ctx.lineWidth = 14;
@@ -378,6 +410,78 @@ function drawPondokScene(ctx) {
     ctx.arc(330 + i * 140, 245, 6, 0, Math.PI * 2);
     ctx.stroke();
   }
+
+  // Hanging large brass keys and large tool (hammer) on the workshop wall
+  // Key 1 (x = 380)
+  ctx.fillStyle = '#94a3b8'; // nail
+  ctx.fillRect(377, 268, 6, 6);
+  ctx.fillStyle = '#f59e0b'; // brass key head
+  ctx.beginPath();
+  ctx.arc(380, 285, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#334155'; // hole in head
+  ctx.beginPath();
+  ctx.arc(380, 285, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f59e0b'; // shaft
+  ctx.fillRect(377, 297, 6, 25);
+  ctx.fillRect(374, 315, 10, 4); // teeth
+  ctx.fillRect(374, 320, 7, 3);
+
+  // Key 2 (x = 510)
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(507, 268, 6, 6);
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(510, 285, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.arc(510, 285, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(507, 297, 6, 25);
+  ctx.fillRect(504, 315, 10, 4);
+  ctx.fillRect(504, 320, 7, 3);
+
+  // Large Hammer (x = 810)
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(807, 268, 6, 6);
+  ctx.fillStyle = '#78350f'; // wooden handle
+  ctx.fillRect(807, 274, 6, 36);
+  ctx.fillStyle = '#475569'; // iron hammer head
+  ctx.fillRect(793, 270, 34, 14);
+
+  // Key 3 (x = 930)
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(927, 268, 6, 6);
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.arc(930, 285, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.arc(930, 285, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(927, 297, 6, 25);
+  ctx.fillRect(924, 315, 10, 4);
+  ctx.fillRect(924, 320, 7, 3);
+
+  // Key 4 (x = 990)
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(987, 268, 6, 6);
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(990, 285, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.arc(990, 285, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(987, 296, 6, 22);
+  ctx.fillRect(984, 312, 10, 4);
 
   ctx.fillStyle = '#332211';
   ctx.fillRect(250, 400, 780, 120);
