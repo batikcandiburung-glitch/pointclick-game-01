@@ -110,6 +110,49 @@ function drawBackground(ctx) {
 }
 
 function drawGateScene(ctx) {
+  // Distant market silhouettes behind the arch
+  ctx.fillStyle = '#17112c';
+  ctx.beginPath();
+  ctx.moveTo(420, 320);
+  ctx.lineTo(460, 260);
+  ctx.lineTo(500, 320);
+  ctx.lineTo(550, 250);
+  ctx.lineTo(600, 320);
+  ctx.lineTo(680, 240);
+  ctx.lineTo(760, 320);
+  ctx.lineTo(820, 260);
+  ctx.lineTo(860, 320);
+  ctx.closePath();
+  ctx.fill();
+
+  // Extra upper string lights
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(80, 115);
+  ctx.quadraticCurveTo(360, 150, 640, 115);
+  ctx.quadraticCurveTo(920, 150, 1200, 115);
+  ctx.stroke();
+
+  for (let i = 0; i < 8; i++) {
+    const t = (i + 0.5) / 8;
+    const x = t * CONFIG.WIDTH;
+    const y = 115 + Math.sin(t * Math.PI * 2) * 15 + 8;
+    ctx.fillStyle = i % 2 === 0 ? '#f59e0b' : '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Slightly larger stars in upper sky
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+  [[200, 65], [450, 55], [830, 70], [1080, 50], [600, 75]].forEach(([sx, sy]) => {
+    ctx.fillRect(sx, sy, 3, 3);
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.5)';
+    ctx.fillRect(sx - 1, sy - 1, 5, 5);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+  });
+
   ctx.fillStyle = '#2e1065';
   ctx.beginPath();
   ctx.moveTo(350, 520);
@@ -235,14 +278,64 @@ function drawGateScene(ctx) {
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  ctx.fillStyle = '#2d1810';
+  // 1. Warung Kiri (Painted Tea Stall)
+  ctx.fillStyle = '#5c2c16';
   ctx.fillRect(72, 340, 176, 180);
-  ctx.strokeStyle = '#0d9488';
+  ctx.strokeStyle = '#9a3412';
   ctx.lineWidth = 2;
   ctx.strokeRect(72, 340, 176, 180);
+
+  // Awning with red and cream stripes
+  for (let i = 0; i < 7; i++) {
+    ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#fef3c7';
+    ctx.fillRect(64 + i * 28, 305, 28, 40);
+  }
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(64, 305, 196, 40);
+
+  // Hanging lantern on right edge of awning
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.arc(242, 335, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(242, 325);
+  ctx.lineTo(242, 305);
+  ctx.stroke();
+
+  // Wooden counter table
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(92, 430, 136, 45);
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(92, 430, 136, 45);
+
+  // Teapot on counter
   ctx.fillStyle = '#d97706';
-  ctx.fillRect(130, 420, 60, 40);
-  ctx.fillStyle = '#0d9488';
+  ctx.fillRect(132, 400, 32, 30);
+  ctx.beginPath();
+  ctx.arc(148, 400, 12, Math.PI, 0, false);
+  ctx.fill();
+  // Steam lines
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(148, 385);
+  ctx.quadraticCurveTo(152, 375, 145, 365);
+  ctx.stroke();
+
+  // 2 small cups
+  ctx.fillStyle = '#fef3c7';
+  ctx.fillRect(180, 412, 12, 14);
+  ctx.fillRect(200, 412, 12, 14);
+
+  ctx.fillStyle = '#fef3c7';
   ctx.font = 'bold 13px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText('Warung Teh Bu Melati', 160, 385);
@@ -254,11 +347,49 @@ function drawGateScene(ctx) {
   ctx.font = 'bold 12px system-ui';
   ctx.fillText('💬 MASUK · Warung Teh', 160, 480);
 
-  ctx.fillStyle = '#1c1917';
+  // 2. Pondok Kanan (Painted Wooden Hut for Key)
+  ctx.fillStyle = '#3f2317';
   ctx.fillRect(1032, 340, 176, 180);
   ctx.strokeStyle = state.pondokUnlocked ? '#38bdf8' : '#71717a';
   ctx.lineWidth = 2;
   ctx.strokeRect(1032, 340, 176, 180);
+
+  // Slanted roof top
+  ctx.fillStyle = '#271c19';
+  ctx.beginPath();
+  ctx.moveTo(1020, 340);
+  ctx.lineTo(1120, 300);
+  ctx.lineTo(1220, 340);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#5c3a21';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Wooden door with brass padlock
+  ctx.fillStyle = '#2d1810';
+  ctx.fillRect(1090, 410, 60, 110);
+  ctx.strokeStyle = '#5c3a21';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1090, 410, 60, 110);
+  // Padlock
+  ctx.fillStyle = '#eab308';
+  ctx.beginPath();
+  ctx.arc(1120, 460, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(1117, 460, 6, 8);
+
+  // Hanging keys beside door
+  for (let k = 0; k < 3; k++) {
+    const kx = 1060 + k * 12;
+    const ky = 430 + (k % 2) * 10;
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath();
+    ctx.arc(kx, ky, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(kx - 1, ky, 2, 8);
+  }
+
   ctx.fillStyle = state.pondokUnlocked ? '#38bdf8' : '#a1a1aa';
   ctx.font = 'bold 13px system-ui';
   ctx.textAlign = 'center';
@@ -273,6 +404,7 @@ function drawGateScene(ctx) {
   ctx.font = 'bold 12px system-ui';
   ctx.fillText(state.pondokUnlocked ? '🔑 MASUK · Pondok Kunci' : '🔑 BUKA · Pondok Kunci', 1120, 480);
 
+  // Tower button
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(560, 105, 160, 35);
   ctx.strokeStyle = '#f59e0b';
@@ -282,6 +414,41 @@ function drawGateScene(ctx) {
   ctx.font = 'bold 14px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText('🗼 NAIK · Menara', 640, 128);
+
+  // 3. Top-left Chapter Badge & Top-right Progress Indicator
+  // Chapter badge (top-left, below dialogue box)
+  ctx.fillStyle = 'rgba(15, 11, 30, 0.85)';
+  ctx.fillRect(72, 105, 185, 30);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(72, 105, 185, 30);
+  ctx.fillStyle = '#fef3c7';
+  ctx.font = 'bold 12px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillText('📖 BAB 1/4 · Gerbang Pasar', 164, 125);
+
+  // Progress indicator (top-right)
+  ctx.fillStyle = 'rgba(15, 11, 30, 0.85)';
+  ctx.fillRect(1020, 105, 190, 30);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(1020, 105, 190, 30);
+
+  // Three small lantern icons + text
+  ctx.fillStyle = '#fef3c7';
+  ctx.font = 'bold 12px system-ui';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Lentera ${state.litLanterns}/3`, 1085, 125);
+
+  for (let i = 0; i < 3; i++) {
+    const lx = 1040 + i * 14;
+    const ly = 120;
+    const isLit = i < state.litLanterns;
+    ctx.fillStyle = isLit ? '#f59e0b' : (i === 0 ? '#64748b' : '#334155');
+    ctx.beginPath();
+    ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 function drawWarungScene(ctx) {
