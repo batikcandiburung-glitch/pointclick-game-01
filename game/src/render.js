@@ -942,44 +942,139 @@ function drawWinScreen(ctx) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
 
-  ctx.fillStyle = '#3b2219';
-  ctx.fillRect(340, 120, 600, 440);
+  const gateLight = ctx.createRadialGradient(640, 360, 40, 640, 360, 350);
+  gateLight.addColorStop(0, 'rgba(254, 243, 199, 0.95)');
+  gateLight.addColorStop(0.4, 'rgba(245, 158, 11, 0.8)');
+  gateLight.addColorStop(0.8, 'rgba(234, 88, 12, 0.4)');
+  gateLight.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = gateLight;
+  ctx.fillRect(200, 100, 880, 440);
+
+  ctx.fillStyle = '#2d1810';
+  ctx.fillRect(360, 140, 560, 380);
 
   ctx.fillStyle = '#5c3a21';
-  ctx.fillRect(200, 140, 140, 400);
-  ctx.fillRect(940, 140, 140, 400);
+  ctx.fillRect(320, 120, 70, 400);
+  ctx.fillRect(890, 120, 70, 400);
 
-  const innerGlow = ctx.createRadialGradient(640, 340, 20, 640, 340, 250);
-  innerGlow.addColorStop(0, 'rgba(254, 243, 199, 0.9)');
-  innerGlow.addColorStop(0.6, 'rgba(245, 158, 11, 0.7)');
-  innerGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-  ctx.fillStyle = innerGlow;
+  ctx.strokeStyle = '#3b2219';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(320, 120, 70, 400);
+  ctx.strokeRect(890, 120, 70, 400);
+
+  ctx.fillStyle = '#451a03';
   ctx.beginPath();
-  ctx.arc(640, 340, 250, 0, Math.PI * 2);
+  ctx.moveTo(320, 180);
+  ctx.lineTo(240, 220);
+  ctx.lineTo(240, 480);
+  ctx.lineTo(320, 500);
+  ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#451a03';
+  ctx.beginPath();
+  ctx.moveTo(960, 180);
+  ctx.lineTo(1040, 220);
+  ctx.lineTo(1040, 480);
+  ctx.lineTo(960, 500);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(340, 130);
+  ctx.quadraticCurveTo(640, 170, 940, 130);
+  ctx.stroke();
 
   const lanternPositions = [
-    { x: 500, y: 220 },
-    { x: 640, y: 160 },
-    { x: 780, y: 220 }
+    { x: 460, y: 165 },
+    { x: 550, y: 145 },
+    { x: 640, y: 135 },
+    { x: 730, y: 145 },
+    { x: 820, y: 165 }
   ];
-  lanternPositions.forEach(pos => {
-    const lGlow = ctx.createRadialGradient(pos.x, pos.y, 5, pos.x, pos.y, 80);
+  lanternPositions.forEach((pos, idx) => {
+    const lGlow = ctx.createRadialGradient(pos.x, pos.y, 4, pos.x, pos.y, 60);
     lGlow.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
-    lGlow.addColorStop(0.3, 'rgba(245, 158, 11, 0.8)');
+    lGlow.addColorStop(0.4, 'rgba(245, 158, 11, 0.8)');
     lGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
     ctx.fillStyle = lGlow;
     ctx.beginPath();
-    ctx.arc(pos.x, pos.y, 80, 0, Math.PI * 2);
+    ctx.arc(pos.x, pos.y, 60, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#fef3c7';
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 3;
+    ctx.moveTo(pos.x, 130);
+    ctx.lineTo(pos.x, pos.y - 10);
     ctx.stroke();
+
+    ctx.fillStyle = idx % 2 === 0 ? '#f59e0b' : '#ec4899';
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fef3c7';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  const citizens = [
+    { x: 420, y: 535, color: '#ea580c', raiseHand: true, hasLantern: false },
+    { x: 500, y: 530, color: '#dc2626', raiseHand: false, hasLantern: true },
+    { x: 580, y: 540, color: '#10b981', raiseHand: false, hasLantern: false },
+    { x: 700, y: 535, color: '#38bdf8', raiseHand: true, hasLantern: true },
+    { x: 780, y: 540, color: '#a855f7', raiseHand: false, hasLantern: false },
+    { x: 860, y: 530, color: '#f59e0b', raiseHand: true, hasLantern: false }
+  ];
+
+  citizens.forEach(c => {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y + 15, 18, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = c.color;
+    ctx.beginPath();
+    ctx.moveTo(c.x - 16, c.y + 15);
+    ctx.lineTo(c.x + 16, c.y + 15);
+    ctx.lineTo(c.x + 12, c.y - 15);
+    ctx.lineTo(c.x - 12, c.y - 15);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#fed7aa';
+    ctx.beginPath();
+    ctx.arc(c.x, c.y - 25, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#451a03';
+    ctx.beginPath();
+    ctx.arc(c.x, c.y - 30, 13, Math.PI, 0, false);
+    ctx.fill();
+
+    if (c.raiseHand) {
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(c.x + 16, c.y - 10, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (c.hasLantern) {
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(c.x + 18, c.y - 15, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
   });
 
   ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
