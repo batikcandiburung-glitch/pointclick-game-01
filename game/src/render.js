@@ -28,6 +28,23 @@ export function render(ctx) {
   // 3. Protagonist (Rani)
   drawRani(ctx);
 
+  if (state.scene === CONFIG.SCENES.GATE) {
+    ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
+    ctx.fillRect(590, 285, 220, 30);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(590, 285, 220, 30);
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(610, 300, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 700, 305);
+  }
+
   // 4. UI & Inventory Strip & Dialogue Box
   drawUI(ctx);
 }
@@ -186,21 +203,6 @@ function drawGateScene(ctx) {
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
-  ctx.fillRect(530, 435, 220, 30);
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(530, 435, 220, 30);
-
-  ctx.fillStyle = '#38bdf8';
-  ctx.beginPath();
-  ctx.arc(640, 450, 5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 12px system-ui';
-  ctx.textAlign = 'center';
-  ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 640, 455);
-
   ctx.fillStyle = '#2d1810';
   ctx.fillRect(72, 340, 176, 180);
   ctx.strokeStyle = '#0d9488';
@@ -259,13 +261,16 @@ function drawWarungScene(ctx) {
     ctx.fillRect(100 + i * 68, 150, 68, 40);
   }
 
-  ctx.fillStyle = 'rgba(245, 158, 11, 0.3)';
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.arc(CONFIG.WIDTH / 2, 210, 50, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.moveTo(1080, 190);
+  ctx.lineTo(1080, 210);
+  ctx.stroke();
+
   ctx.fillStyle = '#f59e0b';
   ctx.beginPath();
-  ctx.arc(CONFIG.WIDTH / 2, 210, 12, 0, Math.PI * 2);
+  ctx.arc(1080, 210, 12, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 2;
