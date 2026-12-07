@@ -460,20 +460,34 @@ function drawWarungScene(ctx) {
     ctx.fillRect(100 + i * 68, 150, 68, 40);
   }
 
-  ctx.strokeStyle = '#78350f';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(1080, 190);
-  ctx.lineTo(1080, 210);
-  ctx.stroke();
+  // Hanging lanterns on left and right edges of awning
+  [180, 1080].forEach((lx) => {
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lx, 190);
+    ctx.lineTo(lx, 210);
+    ctx.stroke();
 
-  ctx.fillStyle = '#f59e0b';
-  ctx.beginPath();
-  ctx.arc(1080, 210, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.arc(lx, 210, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  // Wall shelf with 3 small jars in upper left
+  ctx.fillStyle = '#5c3a21';
+  ctx.fillRect(170, 250, 140, 12);
+  const jarColors = ['#ea580c', '#15803d', '#eab308'];
+  for(let j = 0; j < 3; j++) {
+    ctx.fillStyle = jarColors[j];
+    ctx.fillRect(190 + j * 40, 230, 16, 20);
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(188 + j * 40, 226, 20, 4);
+  }
 
   ctx.fillStyle = '#451a03';
   ctx.fillRect(250, 420, 780, 100);
@@ -509,13 +523,47 @@ function drawWarungScene(ctx) {
   ctx.fillRect(432, 397, 14, 4);
   ctx.fillRect(462, 397, 14, 4);
 
+  // Additional warm jars / cups on table right of teapot
+  ctx.fillStyle = '#ea580c';
+  ctx.fillRect(530, 390, 22, 30);
+  ctx.fillStyle = '#c2410c';
+  ctx.fillRect(528, 386, 26, 5);
+
+  ctx.fillStyle = '#fef3c7';
+  ctx.fillRect(575, 398, 16, 22);
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(610, 392, 18, 28);
+
   ctx.fillStyle = '#f59e0b';
   ctx.font = 'bold 26px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText('☕ Warung Teh Bu Melati', CONFIG.WIDTH / 2, 130);
 
+  // Bu Melati Body + Apron + Arms + Head
   ctx.fillStyle = '#7c2d12';
-  ctx.fillRect(660, 280, 120, 150);
+  ctx.fillRect(670, 275, 100, 145);
+
+  ctx.fillStyle = '#fef3c7';
+  ctx.fillRect(685, 300, 70, 120);
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(685, 300, 70, 120);
+
+  ctx.fillStyle = '#7c2d12';
+  ctx.fillRect(655, 315, 20, 65);
+  ctx.fillRect(765, 315, 20, 65);
+
+  ctx.fillStyle = '#fed7aa';
+  ctx.beginPath();
+  ctx.arc(775, 385, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(770, 375, 16, 14);
+  ctx.beginPath();
+  ctx.arc(778, 375, 6, Math.PI, 0, false);
+  ctx.fill();
+
   ctx.fillStyle = '#fed7aa';
   ctx.beginPath();
   ctx.arc(720, 240, 35, 0, Math.PI * 2);
@@ -559,11 +607,22 @@ function drawPondokScene(ctx) {
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 150, CONFIG.WIDTH, 370);
 
-  ctx.fillStyle = '#1e293b';
+  // Warm wood panel background
+  ctx.fillStyle = '#5c3a21';
   ctx.fillRect(250, 200, 780, 200);
-  ctx.strokeStyle = '#334155';
+  ctx.strokeStyle = '#38200d';
   ctx.lineWidth = 3;
   ctx.strokeRect(250, 200, 780, 200);
+
+  // Vertical plank lines
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 2;
+  for (let px = 300; px < 1030; px += 50) {
+    ctx.beginPath();
+    ctx.moveTo(px, 200);
+    ctx.lineTo(px, 400);
+    ctx.stroke();
+  }
 
   ctx.fillStyle = '#f59e0b';
   for (let i = 0; i < 5; i++) {
@@ -578,21 +637,20 @@ function drawPondokScene(ctx) {
     ctx.stroke();
   }
 
-  // Hanging large brass keys and large tool (hammer) on the workshop wall
   // Key 1 (x = 380)
-  ctx.fillStyle = '#94a3b8'; // nail
+  ctx.fillStyle = '#94a3b8';
   ctx.fillRect(377, 268, 6, 6);
-  ctx.fillStyle = '#f59e0b'; // brass key head
+  ctx.fillStyle = '#f59e0b';
   ctx.beginPath();
   ctx.arc(380, 285, 12, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#334155'; // hole in head
+  ctx.fillStyle = '#334155';
   ctx.beginPath();
   ctx.arc(380, 285, 5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#f59e0b'; // shaft
+  ctx.fillStyle = '#f59e0b';
   ctx.fillRect(377, 297, 6, 25);
-  ctx.fillRect(374, 315, 10, 4); // teeth
+  ctx.fillRect(374, 315, 10, 4);
   ctx.fillRect(374, 320, 7, 3);
 
   // Key 2 (x = 510)
@@ -614,9 +672,9 @@ function drawPondokScene(ctx) {
   // Large Hammer (x = 810)
   ctx.fillStyle = '#94a3b8';
   ctx.fillRect(807, 268, 6, 6);
-  ctx.fillStyle = '#78350f'; // wooden handle
+  ctx.fillStyle = '#78350f';
   ctx.fillRect(807, 274, 6, 36);
-  ctx.fillStyle = '#475569'; // iron hammer head
+  ctx.fillStyle = '#475569';
   ctx.fillRect(793, 270, 34, 14);
 
   // Key 3 (x = 930)
@@ -650,10 +708,43 @@ function drawPondokScene(ctx) {
   ctx.fillRect(987, 296, 6, 22);
   ctx.fillRect(984, 312, 10, 4);
 
+  // Small circular window on upper right (x=870, y=240)
+  ctx.fillStyle = '#332211';
+  ctx.beginPath();
+  ctx.arc(870, 240, 24, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#bae6fd';
+  ctx.beginPath();
+  ctx.arc(870, 240, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(870, 240, 22, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Workbench contents: oil can, cleaning cloth, tool/screwdriver
   ctx.fillStyle = '#332211';
   ctx.fillRect(250, 400, 780, 120);
   ctx.fillStyle = '#78350f';
   ctx.fillRect(250, 400, 780, 20);
+
+  ctx.fillStyle = '#10b981';
+  ctx.fillRect(295, 375, 22, 25);
+  ctx.fillStyle = '#047857';
+  ctx.fillRect(293, 370, 26, 6);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(315, 378, 12, 4);
+
+  ctx.fillStyle = '#f43f5e';
+  ctx.beginPath();
+  ctx.ellipse(430, 395, 20, 10, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(545, 370, 35, 8);
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(575, 368, 25, 12);
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 26px system-ui';
