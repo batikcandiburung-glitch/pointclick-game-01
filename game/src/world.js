@@ -15,7 +15,10 @@ export const hotSpots = {
     { id: 'to_pondok', x: 1040, y: 300, w: 160, h: 260, label: state.pondokUnlocked ? 'Masuk Pondok Tukang Kunci' : 'Pondok (Terkunci)', action: () => {
       if (state.pondokUnlocked) {
         state.scene = CONFIG.SCENES.PONDOK;
-        state.choices = null;
+        state.choices = [
+          { text: "Beri teh hangat ke Tukang Kunci.", response: "Tukang Kunci: 'Ah, teh hangat yang nikmat! Terima kasih sudah mengantarkannya, Rani.'" },
+          { text: "Tanyakan kunci kuningan itu.", response: "Tukang Kunci: 'Kunci kuningan itu kubuat khusus untuk membuka pintu pondok.'" }
+        ];
         updateDialogue();
       } else {
         setDialogue("Pondok ini terkunci rapat. Butuh Kunci Kuningan.");

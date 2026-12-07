@@ -38,7 +38,10 @@ class GameState {
       this.litLanterns = 2;
       this.dialogue = "Rani: Dua lentera menyala. Satu lagi di menara atas!";
       this.objective = "Tujuan: Pergi ke Menara Lentera untuk lentera terakhir.";
-      this.choices = null;
+      this.choices = [
+        { text: "Beri teh hangat ke Tukang Kunci.", response: "Tukang Kunci: 'Ah, teh hangat yang nikmat! Terima kasih sudah mengantarkannya, Rani.'" },
+        { text: "Tanyakan kunci kuningan itu.", response: "Tukang Kunci: 'Kunci kuningan itu kubuat khusus untuk membuka pintu pondok.'" }
+      ];
     } else if (shotName === 'npc') {
       this.scene = CONFIG.SCENES.WARUNG;
       this.inventory = ['teh'];
