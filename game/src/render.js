@@ -175,22 +175,22 @@ function drawGateScene(ctx) {
 
   ctx.fillStyle = '#38bdf8';
   ctx.beginPath();
-  ctx.arc(640, 305, 5, 0, Math.PI * 2);
+  ctx.arc(640, 380, 5, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 12px system-ui';
   ctx.textAlign = 'center';
-  ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 640, 290);
+  ctx.fillText('💡 NYALAKAN · Lentera Gerbang', 640, 400);
 
   ctx.fillStyle = '#2d1810';
-  ctx.fillRect(80, 340, 160, 180);
+  ctx.fillRect(72, 340, 176, 180);
   ctx.strokeStyle = '#0d9488';
   ctx.lineWidth = 2;
-  ctx.strokeRect(80, 340, 160, 180);
+  ctx.strokeRect(72, 340, 176, 180);
   ctx.fillStyle = '#d97706';
   ctx.fillRect(130, 420, 60, 40);
   ctx.fillStyle = '#0d9488';
-  ctx.font = 'bold 15px system-ui';
+  ctx.font = 'bold 13px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText('Warung Teh Bu Melati', 160, 385);
   ctx.fillStyle = '#38bdf8';
@@ -202,12 +202,12 @@ function drawGateScene(ctx) {
   ctx.fillText('💬 MASUK · Warung Teh', 160, 480);
 
   ctx.fillStyle = '#1c1917';
-  ctx.fillRect(1040, 340, 160, 180);
+  ctx.fillRect(1032, 340, 176, 180);
   ctx.strokeStyle = state.pondokUnlocked ? '#38bdf8' : '#71717a';
   ctx.lineWidth = 2;
-  ctx.strokeRect(1040, 340, 160, 180);
+  ctx.strokeRect(1032, 340, 176, 180);
   ctx.fillStyle = state.pondokUnlocked ? '#38bdf8' : '#a1a1aa';
-  ctx.font = 'bold 15px system-ui';
+  ctx.font = 'bold 13px system-ui';
   ctx.textAlign = 'center';
   ctx.fillText('Pondok Kunci', 1120, 385);
   ctx.font = '12px system-ui';
@@ -268,6 +268,17 @@ function drawWarungScene(ctx) {
   ctx.arc(720, 230, 38, Math.PI, 0, false);
   ctx.fill();
 
+  ctx.fillStyle = '#451a03';
+  ctx.beginPath();
+  ctx.arc(710, 236, 3, 0, Math.PI * 2);
+  ctx.arc(730, 236, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(720, 246, 7, 0, Math.PI, false);
+  ctx.stroke();
+
   ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
   ctx.fillRect(630, 190, 180, 35);
   ctx.strokeStyle = '#f59e0b';
@@ -278,13 +289,13 @@ function drawWarungScene(ctx) {
   ctx.fillText('Bu Melati (Pemilik)', 720, 213);
 
   ctx.fillStyle = '#27272a';
-  ctx.fillRect(60, 540, 180, 50);
+  ctx.fillRect(60, 532, 180, 35);
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2;
-  ctx.strokeRect(60, 540, 180, 50);
+  ctx.strokeRect(60, 532, 180, 35);
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 15px system-ui';
-  ctx.fillText('← Kembali ke Gerbang', 150, 572);
+  ctx.fillText('← Kembali ke Gerbang', 150, 555);
 }
 
 function drawPondokScene(ctx) {
@@ -332,13 +343,13 @@ function drawPondokScene(ctx) {
   ctx.fillText('Tukang Kunci Ahli', 720, 198);
 
   ctx.fillStyle = '#27272a';
-  ctx.fillRect(60, 540, 180, 50);
+  ctx.fillRect(60, 532, 180, 35);
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2;
-  ctx.strokeRect(60, 540, 180, 50);
+  ctx.strokeRect(60, 532, 180, 35);
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 15px system-ui';
-  ctx.fillText('← Kembali ke Gerbang', 150, 572);
+  ctx.fillText('← Kembali ke Gerbang', 150, 555);
 }
 
 function drawTowerScene(ctx) {
@@ -380,13 +391,13 @@ function drawTowerScene(ctx) {
   ctx.fillText('🗼 Menara Lentera Tertinggi', CONFIG.WIDTH / 2, 130);
 
   ctx.fillStyle = '#27272a';
-  ctx.fillRect(60, 540, 180, 50);
+  ctx.fillRect(60, 532, 180, 35);
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2;
-  ctx.strokeRect(60, 540, 180, 50);
+  ctx.strokeRect(60, 532, 180, 35);
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 15px system-ui';
-  ctx.fillText('← Kembali ke Gerbang', 150, 572);
+  ctx.fillText('← Kembali ke Gerbang', 150, 555);
 }
 
 function drawRani(ctx) {
@@ -432,6 +443,21 @@ function drawRani(ctx) {
   ctx.beginPath();
   ctx.arc(12, -192, 12, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#be185d';
+  ctx.beginPath();
+  ctx.arc(12, -192, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#451a03';
+  ctx.beginPath();
+  ctx.arc(-7, -174, 2.5, 0, Math.PI * 2);
+  ctx.arc(7, -174, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, -165, 5, 0, Math.PI, false);
+  ctx.stroke();
 
   ctx.strokeStyle = '#be185d';
   ctx.lineWidth = 8;
@@ -546,15 +572,15 @@ function drawUI(ctx) {
   ctx.fillText(state.objective, 75, 75);
 
   ctx.fillStyle = 'rgba(15, 11, 30, 0.9)';
-  ctx.fillRect(50, 95, CONFIG.WIDTH - 100, 30);
+  ctx.fillRect(50, 570, CONFIG.WIDTH - 100, 30);
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(50, 95, CONFIG.WIDTH - 100, 30);
+  ctx.strokeRect(50, 570, CONFIG.WIDTH - 100, 30);
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'italic 14px system-ui';
   ctx.textAlign = 'left';
   const actionText = state.scene === CONFIG.SCENES.GATE ? 'Aksi Kursor: [💡 NYALAKAN · Lentera Gerbang] / [💬 MASUK · Warung Teh] / [🔑 BUKA · Pondok Kunci]' : 'Aksi Kursor: [Interaksi dengan objek aktif]';
-  ctx.fillText(actionText, 75, 115);
+  ctx.fillText(actionText, 75, 590);
 
   ctx.fillStyle = CONFIG.COLORS.uiBg;
   ctx.fillRect(350, 610, 580, 80);
